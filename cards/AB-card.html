@@ -72,16 +72,13 @@
   <div id="hangman-keyboard"></div>
   <button id="hangman-reset" onclick="startHangman()">Play Again</button>
 </div>
-
 <script>
   var HANGMAN_WORDS = ["denver", "hangman", "sprint", "github", "branch", "ticket", "keyboard", "internship"];
   var MAX_WRONG = 6;
-
   var hangmanWord = "";
   var guessedLetters = [];
   var wrongCount = 0;
   var gameOver = false;
-
   var HANGMAN_STAGES = [
     "\n\n\n\n=====",
     "  +--+\n  |\n  |\n  |\n=====",
@@ -92,27 +89,38 @@
     "  +--+\n  |  |\n  O  |\n /|\\ |\n=====",
     "  +--+\n  |  |\n  O  |\n /|\\ |\n /  \\====="
   ];
-
   function startHangman() {
     hangmanWord = HANGMAN_WORDS[Math.floor(Math.random() * HANGMAN_WORDS.length)];
     guessedLetters = [];
     wrongCount = 0;
     gameOver = false;
+    console.log("New game started. Word selected:", hangmanWord);
     renderHangman();
   }
-
   function guessLetter(letter) {
+    console.log("guessLetter called with:", letter, "| gameOver:", gameOver, "| already guessed:", guessedLetters.indexOf(letter) !== -1);
+
     if (gameOver || guessedLetters.indexOf(letter) !== -1) {
       return;
     }
+
     guessedLetters.push(letter);
+    console.log("guessedLetters is now:", guessedLetters);
+
+    debugger;
+
     if (hangmanWord.indexOf(letter) === -1) {
       wrongCount++;
+      console.log("Wrong guess. wrongCount is now:", wrongCount);
+    } else {
+      console.log("Correct guess! Letter found in:", hangmanWord);
     }
+
     checkHangmanEnd();
+    console.log("After checkHangmanEnd, gameOver is:", gameOver);
+
     renderHangman();
   }
-
   function checkHangmanEnd() {
     var allGuessed = hangmanWord.split("").every(function (ch) {
       return guessedLetters.indexOf(ch) !== -1;
@@ -123,24 +131,19 @@
       gameOver = true;
     }
   }
-
   function renderHangman() {
     var figureEl = document.getElementById("hangman-figure");
     var wordEl = document.getElementById("hangman-word");
     var statusEl = document.getElementById("hangman-status");
     var keyboardEl = document.getElementById("hangman-keyboard");
-
     figureEl.textContent = HANGMAN_STAGES[Math.min(wrongCount, MAX_WRONG)];
-
     var display = hangmanWord.split("").map(function (ch) {
       return guessedLetters.indexOf(ch) !== -1 ? ch : "_";
     }).join(" ");
     wordEl.textContent = display;
-
     var won = hangmanWord.split("").every(function (ch) {
       return guessedLetters.indexOf(ch) !== -1;
     });
-
     if (won) {
       statusEl.textContent = "You win!";
     } else if (wrongCount >= MAX_WRONG) {
@@ -148,7 +151,6 @@
     } else {
       statusEl.textContent = "Wrong guesses: " + wrongCount + "/" + MAX_WRONG;
     }
-
     keyboardEl.innerHTML = "";
     var alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
     alphabet.forEach(function (letter) {
@@ -161,7 +163,6 @@
       keyboardEl.appendChild(btn);
     });
   }
-
   startHangman();
 </script>
 </BODY>
