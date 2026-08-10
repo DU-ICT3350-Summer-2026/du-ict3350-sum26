@@ -16,12 +16,55 @@
     </div>
 
     <div style="text-align:left; display:inline-block; font-size: 14px;">
-      <p>Resort: Breckenridge</p>
-      <p>Temp: 28°F</p>
-      <p>Weather: Snowy</p>
-      <p>Wind: 12 mph</p>
-      <p>Status: Good day to ski</p>
+      <p id="displayResort">Resort: Breckenridge</p>
+      <p id="displayTemp">Temp: 28°F</p>
+      <p id="displayWeather">Weather: Snowy</p>
+      <p id="displayWind">Wind: 12 mph</p>
+      <p id="displayStatus">Status: Good day to ski</p>
     </div>
   </div>
+  <script>
+    const resortData = {
+      "Breckenridge": {
+        temp: "28°F",
+        weather: "Snowy",
+        wind: "12 mph",
+        status: "Good day to ski"
+      },
+      "Keystone": {
+        temp: "25°F",
+        weather: "Cloudy",
+        wind: "10 mph",
+        status: "Good day to ski"
+      },
+      "Vail": {
+        temp: "30°F",
+        weather: "Partly Cloudy",
+        wind: "8 mph",
+        status: "Good day to ski"
+      },
+      "Copper Mountain": {
+        temp: "26°F",
+        weather: "Snowy",
+        wind: "14 mph",
+        status: "Use caution"
+      }
+    };
+
+    const resortSelect = document.getElementById("resortSelect");
+
+    function updateSkiConditions() {
+      const selectedResort = resortSelect.value;
+      const conditions = resortData[selectedResort];
+
+      document.getElementById("displayResort").innerText = "Resort: " + selectedResort;
+      document.getElementById("displayTemp").innerText = "Temp: " + conditions.temp;
+      document.getElementById("displayWeather").innerText = "Weather: " + conditions.weather;
+      document.getElementById("displayWind").innerText = "Wind: " + conditions.wind;
+      document.getElementById("displayStatus").innerText = "Status: " + conditions.status;
+    }
+
+    resortSelect.addEventListener("change", updateSkiConditions);
+  </script>
 </BODY>
 </HTML>
