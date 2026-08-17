@@ -2,12 +2,16 @@
 <HEAD>
 </HEAD>
 <BODY>
-  <div style="text-align:center; padding: 8px;">
+  <main style="text-align:center; padding: 8px;">
     <h2 style="margin-bottom: 12px;">Ski Conditions</h2>
 
+    <p id="resortHelp" style="font-size: 14px;">
+      Choose a resort to update the ski condition details below.
+    </p>
+
     <div style="font-size: 14px; margin-bottom: 12px;">
-      <label for="resortSelect">Resort:</label>
-      <select id="resortSelect">
+      <label for="resortSelect">Select resort:</label>
+      <select id="resortSelect" aria-describedby="resortHelp">
         <option>Breckenridge</option>
         <option>Keystone</option>
         <option>Vail</option>
@@ -15,38 +19,43 @@
       </select>
     </div>
 
-    <div style="text-align:left; display:inline-block; font-size: 14px;">
-      <p id="displayResort">Resort: Breckenridge</p>
-      <p id="displayTemp">Temp: 28°F</p>
-      <p id="displayWeather">Weather: Snowy</p>
-      <p id="displayWind">Wind: 12 mph</p>
-      <p id="displayStatus">Status: Good day to ski</p>
-    </div>
-  </div>
+    <section
+      aria-live="polite"
+      aria-label="Current ski condition details"
+      style="text-align:left; display:inline-block; font-size: 14px;"
+    >
+      <p id="displayResort"><strong>Resort:</strong> Breckenridge</p>
+      <p id="displayTemp"><strong>Temperature:</strong> 28 degrees Fahrenheit</p>
+      <p id="displayWeather"><strong>Weather:</strong> Snowy</p>
+      <p id="displayWind"><strong>Wind speed:</strong> 12 miles per hour</p>
+      <p id="displayStatus"><strong>Status:</strong> Good day to ski</p>
+    </section>
+  </main>
+
   <script>
     const resortData = {
       "Breckenridge": {
-        temp: "28°F",
+        temp: "28 degrees Fahrenheit",
         weather: "Snowy",
-        wind: "12 mph",
+        wind: "12 miles per hour",
         status: "Good day to ski"
       },
       "Keystone": {
-        temp: "25°F",
+        temp: "25 degrees Fahrenheit",
         weather: "Cloudy",
-        wind: "10 mph",
+        wind: "10 miles per hour",
         status: "Good day to ski"
       },
       "Vail": {
-        temp: "30°F",
+        temp: "30 degrees Fahrenheit",
         weather: "Partly Cloudy",
-        wind: "8 mph",
+        wind: "8 miles per hour",
         status: "Good day to ski"
       },
       "Copper Mountain": {
-        temp: "26°F",
+        temp: "26 degrees Fahrenheit",
         weather: "Snowy",
-        wind: "14 mph",
+        wind: "14 miles per hour",
         status: "Use caution"
       }
     };
@@ -57,11 +66,11 @@
       const selectedResort = resortSelect.value;
       const conditions = resortData[selectedResort];
 
-      document.getElementById("displayResort").innerText = "Resort: " + selectedResort;
-      document.getElementById("displayTemp").innerText = "Temp: " + conditions.temp;
-      document.getElementById("displayWeather").innerText = "Weather: " + conditions.weather;
-      document.getElementById("displayWind").innerText = "Wind: " + conditions.wind;
-      document.getElementById("displayStatus").innerText = "Status: " + conditions.status;
+      document.getElementById("displayResort").innerHTML = "<strong>Resort:</strong> " + selectedResort;
+      document.getElementById("displayTemp").innerHTML = "<strong>Temperature:</strong> " + conditions.temp;
+      document.getElementById("displayWeather").innerHTML = "<strong>Weather:</strong> " + conditions.weather;
+      document.getElementById("displayWind").innerHTML = "<strong>Wind speed:</strong> " + conditions.wind;
+      document.getElementById("displayStatus").innerHTML = "<strong>Status:</strong> " + conditions.status;
     }
 
     resortSelect.addEventListener("change", updateSkiConditions);
